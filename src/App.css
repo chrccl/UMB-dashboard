@@ -12,7 +12,6 @@ body {
 }
 
 .container {
-    max-width: 1400px;
     margin: 0 auto;
     background: white;
     min-height: 100vh;
@@ -595,6 +594,10 @@ body {
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
+    .container {
+        padding-left: 0;
+    }
+
     .header h1 {
         font-size: 2rem;
     }

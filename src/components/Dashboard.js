@@ -6,11 +6,12 @@ import ConversationModal from './ConversationModal';
 import PatientRecordModal from './PatientRecordModal';
 import Toast from './Toast';
 import { Lock, User, Eye, EyeOff, Clock } from "lucide-react";
+import Navigation from './Navigation';
 
 // Credenziali hardcoded (in produzione dovresti usare un sistema più sicuro)
 const VALID_CREDENTIALS = {
   username: 'urbanmedicalbeauty',
-  password: 'Urban2025!'
+  password: '***'
 };
 
 // Durata del login in millisecondi (12 ore)
@@ -439,6 +440,7 @@ const Dashboard = () => {
 
   return (
     <div className="container">
+      <Navigation />
       <header className="header">
         <h1>Report Contatti Clienti</h1>
         <p>Dashboard interna per la segreteria — analisi e gestione dei contatti provenienti dal chatbot WhatsApp</p>
