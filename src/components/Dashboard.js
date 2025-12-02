@@ -3,6 +3,7 @@ import axios from 'axios';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
 import { Lock, User, Eye, EyeOff, Clock, MessageCircle, CheckCircle, Info, AlertCircle, FileText, Brain } from "lucide-react";
+import ExcelExportButton from './ExcelExportButton';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -75,16 +76,16 @@ const LoginForm = ({ onLogin }) => {
           }}>
             <Lock size={32} color="white" />
           </div>
-          <h2 style={{ 
-            margin: 0, 
+          <h2 style={{
+            margin: 0,
             color: '#333',
             fontSize: '1.5rem',
             fontWeight: '600'
           }}>
             Urban Medical Beauty
           </h2>
-          <p style={{ 
-            margin: '0.5rem 0 0 0', 
+          <p style={{
+            margin: '0.5rem 0 0 0',
             color: '#666',
             fontSize: '0.9rem'
           }}>
@@ -104,8 +105,8 @@ const LoginForm = ({ onLogin }) => {
               Username
             </label>
             <div style={{ position: 'relative' }}>
-              <User 
-                size={18} 
+              <User
+                size={18}
                 style={{
                   position: 'absolute',
                   left: '12px',
@@ -146,8 +147,8 @@ const LoginForm = ({ onLogin }) => {
               Password
             </label>
             <div style={{ position: 'relative' }}>
-              <Lock 
-                size={18} 
+              <Lock
+                size={18}
                 style={{
                   position: 'absolute',
                   left: '12px',
@@ -236,9 +237,9 @@ const LoginForm = ({ onLogin }) => {
           backgroundColor: '#f8f9fa',
           borderRadius: '8px'
         }}>
-          <p style={{ 
-            margin: 0, 
-            fontSize: '0.8rem', 
+          <p style={{
+            margin: 0,
+            fontSize: '0.8rem',
             color: '#666'
           }}>
             <Clock size={14} style={{ marginRight: '4px', verticalAlign: 'text-bottom' }} />
@@ -312,7 +313,7 @@ const Toast = ({ message, type = 'info' }) => {
 // Service Badge Component
 const ServiceBadge = ({ issue }) => {
   if (!issue || !SERVICE_INFO[issue]) return null;
-  
+
   const info = SERVICE_INFO[issue];
   return (
     <span style={{
@@ -387,7 +388,7 @@ const ConversationModal = ({ conversation, onClose }) => {
             height: '30px'
           }}>×</button>
         </div>
-        
+
         <div style={{
           padding: '20px',
           maxHeight: '60vh',
@@ -422,7 +423,7 @@ const ConversationModal = ({ conversation, onClose }) => {
             </div>
           )}
         </div>
-        
+
         <div style={{
           padding: '15px 20px',
           background: '#f8f9fa',
@@ -556,7 +557,7 @@ const PatientRecordModal = ({ patientRecord, onClose }) => {
             padding: 0
           }}>×</button>
         </div>
-        
+
         <div style={{
           padding: '20px',
           maxHeight: '60vh',
@@ -595,12 +596,12 @@ const PatientRecordModal = ({ patientRecord, onClose }) => {
                   marginBottom: '1rem',
                   padding: '0.75rem',
                   background: patientRecord.interestLevel.toLowerCase().includes('alto') ? '#d4edda' :
-                             patientRecord.interestLevel.toLowerCase().includes('medio') ? '#fff3cd' : '#f8d7da',
+                    patientRecord.interestLevel.toLowerCase().includes('medio') ? '#fff3cd' : '#f8d7da',
                   border: `2px solid ${patientRecord.interestLevel.toLowerCase().includes('alto') ? '#28a745' :
-                                      patientRecord.interestLevel.toLowerCase().includes('medio') ? '#ffc107' : '#dc3545'}`,
+                    patientRecord.interestLevel.toLowerCase().includes('medio') ? '#ffc107' : '#dc3545'}`,
                   borderRadius: '8px',
                   color: patientRecord.interestLevel.toLowerCase().includes('alto') ? '#155724' :
-                         patientRecord.interestLevel.toLowerCase().includes('medio') ? '#856404' : '#721c24'
+                    patientRecord.interestLevel.toLowerCase().includes('medio') ? '#856404' : '#721c24'
                 }}>
                   <strong>Livello di Interesse: {patientRecord.interestLevel}</strong>
                 </div>
@@ -620,9 +621,9 @@ const PatientRecordModal = ({ patientRecord, onClose }) => {
                   marginTop: '1rem',
                   padding: '0.75rem',
                   background: patientRecord.consultationRequested.toLowerCase() === 'sì' ||
-                             patientRecord.consultationRequested.toLowerCase() === 'si' ? '#d4edda' : '#f8d7da',
+                    patientRecord.consultationRequested.toLowerCase() === 'si' ? '#d4edda' : '#f8d7da',
                   border: `1px solid ${patientRecord.consultationRequested.toLowerCase() === 'sì' ||
-                                      patientRecord.consultationRequested.toLowerCase() === 'si' ? '#c3e6cb' : '#f5c6cb'}`,
+                    patientRecord.consultationRequested.toLowerCase() === 'si' ? '#c3e6cb' : '#f5c6cb'}`,
                   borderRadius: '6px'
                 }}>
                   <strong>Richiesta Consulenza:</strong> {patientRecord.consultationRequested}
@@ -657,7 +658,7 @@ const PatientRecordModal = ({ patientRecord, onClose }) => {
             </div>
           )}
         </div>
-        
+
         <div style={{
           padding: '15px 20px',
           background: '#f8f9fa',
@@ -762,13 +763,13 @@ const Dashboard = () => {
       if (currentTab === 'unread' && conv.isRead) return false;
       if (currentTab === 'read' && !conv.isRead) return false;
       if (filters.interest && conv.interestLevel !== filters.interest) return false;
-      
+
       // Service filter
       if (filters.service) {
         const convService = getServiceForConversation(conv);
         if (convService !== filters.service) return false;
       }
-      
+
       if (filters.search) {
         const searchTerm = filters.search.toLowerCase();
         const searchableText = `${conv.user?.fullName || ''} ${conv.user?.mobilePhone || ''} ${formatDate(conv.createdAt)}`.toLowerCase();
@@ -943,6 +944,13 @@ const Dashboard = () => {
                   fontSize: '1rem'
                 }} />
               </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <label style={{ fontWeight: '600', color: '#555', fontSize: '0.9rem' }}>Esporta Dati</label>
+                <ExcelExportButton
+                  conversations={conversations}
+                  patientRecords={patientRecords}
+                />
+              </div>
             </div>
           </section>
 
@@ -1008,7 +1016,7 @@ const Dashboard = () => {
                 justifyContent: 'center',
                 gap: '0.5rem'
               }}>
-                Nuovi Contatti 
+                Nuovi Contatti
                 <span style={{
                   background: currentTab === 'unread' ? '#667eea' : '#e9ecef',
                   color: currentTab === 'unread' ? 'white' : '#495057',
@@ -1033,7 +1041,7 @@ const Dashboard = () => {
                 justifyContent: 'center',
                 gap: '0.5rem'
               }}>
-                Già Contattati 
+                Già Contattati
                 <span style={{
                   background: currentTab === 'read' ? '#667eea' : '#e9ecef',
                   color: currentTab === 'read' ? 'white' : '#495057',
@@ -1107,15 +1115,15 @@ const Dashboard = () => {
                             fontWeight: '600',
                             textTransform: 'uppercase',
                             letterSpacing: '0.5px',
-                            background: conversation.interestLevel === 'alto' ? '#d4edda' : 
-                                       conversation.interestLevel === 'medio' ? '#fff3cd' : '#f8d7da',
+                            background: conversation.interestLevel === 'alto' ? '#d4edda' :
+                              conversation.interestLevel === 'medio' ? '#fff3cd' : '#f8d7da',
                             color: conversation.interestLevel === 'alto' ? '#155724' :
-                                   conversation.interestLevel === 'medio' ? '#856404' : '#721c24',
+                              conversation.interestLevel === 'medio' ? '#856404' : '#721c24',
                             border: conversation.interestLevel === 'alto' ? '1px solid #c3e6cb' :
-                                    conversation.interestLevel === 'medio' ? '1px solid #ffeaa7' : '1px solid #f5c6cb'
+                              conversation.interestLevel === 'medio' ? '1px solid #ffeaa7' : '1px solid #f5c6cb'
                           }}>
                             {conversation.interestLevel === 'alto' ? 'Alto' :
-                             conversation.interestLevel === 'medio' ? 'Medio' : 'Basso'} Interesse
+                              conversation.interestLevel === 'medio' ? 'Medio' : 'Basso'} Interesse
                           </span>
                         </div>
                       </div>
@@ -1241,7 +1249,7 @@ const App = () => {
           const parsedData = JSON.parse(loginData);
           const now = Date.now();
           const timeElapsed = now - parsedData.timestamp;
-          
+
           if (timeElapsed < LOGIN_DURATION) {
             setIsAuthenticated(true);
           } else {
